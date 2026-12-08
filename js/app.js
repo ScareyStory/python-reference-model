@@ -136,18 +136,18 @@ function showStart() {
           : "Wrong predictions are expected and are the point. They show where your mental model differs from Python's. Your answers are not graded, and your explanations stay in your browser and are not saved.",
       }),
       el("h3", { text: "Accessibility options" }),
-      el("p", { text: "This module includes the following. Please tell me if anything does not work for you." }),
+      el("p", { text: "This module includes the following accessibility features." }),
       el(
         "ul",
         {},
         el("li", { text: "Keyboard only: every step works with Tab, the arrow keys (to choose an answer), Space and Enter. A \u201cSkip to content\u201d link comes first, and the heading of each new screen receives focus." }),
         el("li", { text: "Every diagram has a written description under it, \u201cIn words\u201d, so each step is available as a picture, a caption and a sentence." }),
-        el("li", { text: "Marks never rely on color alone: results use a symbol and a word (\u2713 Correct, \u2717 Incorrect), and a changed item in a diagram is labeled \u201c(changed)\u201d as well as outlined." }),
-        el("li", { text: "Light and dark appearance follow your device setting. Text, and the borders of inputs and tables, were checked against the WCAG AA contrast ratios in both." }),
-        el("li", { text: "The page reflows for zoom up to 200% and for screens as narrow as 320 pixels, without sideways scrolling, except inside a box of code." }),
+        el("li", { text: "Marks do not rely on color alone. Results use a symbol and a word (\u2713 Correct, \u2717 Incorrect). Changed items in a diagram are labeled \u201c(changed)\u201d as well as outlined." }),
+        el("li", { text: "Light and dark appearance follow your device setting. Text and the borders of inputs and tables have been checked against WCAG AA contrast ratios." }),
+        el("li", { text: "The page supports zoom up to 200% and screens as narrow as 320 pixels, without sideways scrolling, except inside a box of code." }),
         el("li", { text: "There are no time limits. Go at your own pace." })
       ),
-      el("p", { text: "This module has not yet been tested with a screen reader." }),
+      el("p", { text: "This module has not been tested with a screen reader, please report any issues you encounter if you try to use it :)" }),
       el("p", { text: countText() }),
       state.tests
         ? el("p", { text: `The order is: a short pre-test (${state.tests.forms.pre.items.length} questions), the snippets, then a post-test (${state.tests.forms.post.items.length} questions)${state.tests.forms.delayed ? ", and an optional delayed post-test appendix" : ""}.` })
