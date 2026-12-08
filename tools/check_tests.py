@@ -24,7 +24,8 @@ def main(tp, sp):
         if sorted(matched) != sorted(CORE): errs.append(f"{fk}: matched tags {sorted(matched)} != A1-A8")
         extras = sorted(i["tag"] for i in items if i["scored"] == "extra")
         if fk == "pre" and extras: errs.append("pre has extras")
-        if fk == "post" and extras != ["A10", "A9"]: errs.append(f"post extras {extras}")
+        if fk in ("post", "delayed") and extras != ["A10", "A9"]: errs.append(f"{fk} extras {extras}")
+        if fk not in ("pre", "post", "delayed"): errs.append(f"unknown form {fk}")
         for it in items:
             tag = it["tag"]; where = it["id"]
             if tag not in known: errs.append(f"{where}: unknown tag {tag}")

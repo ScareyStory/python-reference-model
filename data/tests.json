@@ -618,6 +618,348 @@
         "This post-test covers the same ideas as the lessons, with new code. Two of the questions go a little beyond what the lessons showed.",
         "As before, you will not see answers or explanations during the test, and each answer is locked when you continue. You will see your score at the end."
       ]
+    },
+    "delayed": {
+      "label": "Delayed post-test",
+      "items": [
+        {
+          "id": "del-a1",
+          "unit": 1,
+          "tag": "A1",
+          "scored": "matched",
+          "code": [
+            "row = [1, 2, 3]",
+            "mirror = row",
+            "row.reverse()",
+            "print(mirror)"
+          ],
+          "prompt": "What does the program print?",
+          "options": [
+            {
+              "id": "a",
+              "text": "[3, 2, 1]",
+              "correct": true,
+              "tag": null
+            },
+            {
+              "id": "b",
+              "text": "[1, 2, 3]",
+              "correct": false,
+              "tag": "A1"
+            },
+            {
+              "id": "c",
+              "text": "[1, 3, 2]",
+              "correct": false,
+              "tag": null
+            }
+          ]
+        },
+        {
+          "id": "del-a2",
+          "unit": 1,
+          "tag": "A2",
+          "scored": "matched",
+          "code": [
+            "team = [\"Ann\"]",
+            "group = team",
+            "team = [\"Raj\"]",
+            "print(group)"
+          ],
+          "prompt": "What does the program print?",
+          "options": [
+            {
+              "id": "a",
+              "text": "['Ann']",
+              "correct": true,
+              "tag": null
+            },
+            {
+              "id": "b",
+              "text": "['Raj']",
+              "correct": false,
+              "tag": "A2"
+            },
+            {
+              "id": "c",
+              "text": "['Ann', 'Raj']",
+              "correct": false,
+              "tag": null
+            }
+          ]
+        },
+        {
+          "id": "del-a3",
+          "unit": 1,
+          "tag": "A3",
+          "scored": "matched",
+          "code": [
+            "p = [4, 4]",
+            "q = [4, 4]",
+            "r = p",
+            "print(p is q, p == q, r is p)"
+          ],
+          "prompt": "What does the program print?",
+          "options": [
+            {
+              "id": "a",
+              "text": "False True True",
+              "correct": true,
+              "tag": null
+            },
+            {
+              "id": "b",
+              "text": "True True True",
+              "correct": false,
+              "tag": "A3"
+            },
+            {
+              "id": "c",
+              "text": "False True False",
+              "correct": false,
+              "tag": null
+            }
+          ]
+        },
+        {
+          "id": "del-a6",
+          "unit": 2,
+          "tag": "A6",
+          "scored": "matched",
+          "code": [
+            "city = \"Rome\"",
+            "city.replace(\"R\", \"N\")",
+            "print(city)"
+          ],
+          "prompt": "What does the program print?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Rome",
+              "correct": true,
+              "tag": null
+            },
+            {
+              "id": "b",
+              "text": "Nome",
+              "correct": false,
+              "tag": "A6"
+            },
+            {
+              "id": "c",
+              "text": "None",
+              "correct": false,
+              "tag": null
+            }
+          ]
+        },
+        {
+          "id": "del-a7",
+          "unit": 2,
+          "tag": "A7",
+          "scored": "matched",
+          "code": [
+            "n = 3",
+            "m = n",
+            "n *= 2",
+            "print(n, m)"
+          ],
+          "prompt": "What does the program print?",
+          "options": [
+            {
+              "id": "a",
+              "text": "6 3",
+              "correct": true,
+              "tag": null
+            },
+            {
+              "id": "b",
+              "text": "6 6",
+              "correct": false,
+              "tag": "A7"
+            },
+            {
+              "id": "c",
+              "text": "3 3",
+              "correct": false,
+              "tag": null
+            }
+          ]
+        },
+        {
+          "id": "del-a8",
+          "unit": 2,
+          "tag": "A8",
+          "scored": "matched",
+          "code": [
+            "lst = [1, 2]",
+            "same = lst",
+            "lst += [3]",
+            "print(same)"
+          ],
+          "prompt": "What does the program print?",
+          "options": [
+            {
+              "id": "a",
+              "text": "[1, 2, 3]",
+              "correct": true,
+              "tag": null
+            },
+            {
+              "id": "b",
+              "text": "[1, 2]",
+              "correct": false,
+              "tag": "A8"
+            },
+            {
+              "id": "c",
+              "text": "[3]",
+              "correct": false,
+              "tag": null
+            }
+          ]
+        },
+        {
+          "id": "del-a4",
+          "unit": 3,
+          "tag": "A4",
+          "scored": "matched",
+          "code": [
+            "def zero_last(values):",
+            "    values[-1] = 0",
+            "marks = [5, 6, 7]",
+            "zero_last(marks)",
+            "print(marks)"
+          ],
+          "prompt": "What does the program print?",
+          "options": [
+            {
+              "id": "a",
+              "text": "[5, 6, 0]",
+              "correct": true,
+              "tag": null
+            },
+            {
+              "id": "b",
+              "text": "[5, 6, 7]",
+              "correct": false,
+              "tag": "A4"
+            },
+            {
+              "id": "c",
+              "text": "[0]",
+              "correct": false,
+              "tag": null
+            }
+          ]
+        },
+        {
+          "id": "del-a5",
+          "unit": 3,
+          "tag": "A5",
+          "scored": "matched",
+          "code": [
+            "def grow(values):",
+            "    values = values + [9]",
+            "data = [1, 2]",
+            "grow(data)",
+            "print(data)"
+          ],
+          "prompt": "What does the program print?",
+          "options": [
+            {
+              "id": "a",
+              "text": "[1, 2]",
+              "correct": true,
+              "tag": null
+            },
+            {
+              "id": "b",
+              "text": "[1, 2, 9]",
+              "correct": false,
+              "tag": "A5"
+            },
+            {
+              "id": "c",
+              "text": "[9]",
+              "correct": false,
+              "tag": null
+            }
+          ]
+        },
+        {
+          "id": "del-a9",
+          "unit": 2,
+          "tag": "A9",
+          "scored": "extra",
+          "label": "A list inside a tuple",
+          "code": [
+            "pair = (\"x\", [\"y\"])",
+            "pair[1].append(\"z\")",
+            "print(pair)"
+          ],
+          "prompt": "What does the program print?",
+          "options": [
+            {
+              "id": "a",
+              "text": "('x', ['y', 'z'])",
+              "correct": true,
+              "tag": null
+            },
+            {
+              "id": "b",
+              "text": "('x', ['y'])",
+              "correct": false,
+              "tag": "A9"
+            },
+            {
+              "id": "c",
+              "text": "an error",
+              "correct": false,
+              "tag": "A9"
+            }
+          ]
+        },
+        {
+          "id": "del-a10",
+          "unit": 3,
+          "tag": "A10",
+          "scored": "extra",
+          "label": "Far transfer: a default argument",
+          "code": [
+            "def log(msg, history=[]):",
+            "    history.append(msg)",
+            "    return len(history)",
+            "print(log(\"a\"))",
+            "print(log(\"b\"))"
+          ],
+          "prompt": "What does the program print?",
+          "options": [
+            {
+              "id": "a",
+              "text": "1\n2",
+              "correct": true,
+              "tag": null
+            },
+            {
+              "id": "b",
+              "text": "1\n1",
+              "correct": false,
+              "tag": "A10"
+            },
+            {
+              "id": "c",
+              "text": "an error",
+              "correct": false,
+              "tag": null
+            }
+          ]
+        }
+      ],
+      "intro": [
+        "This is the delayed post-test. In a real course, you would take it about a week after finishing the module, to show how much you still understand once time has passed. In this demo you can take it right away.",
+        "It has the same format as the other tests: choose what each program prints, with no answers shown, and each answer locked when you continue. You will see your score at the end."
+      ]
     }
   }
 }

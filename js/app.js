@@ -137,7 +137,7 @@ function showStart() {
       }),
       el("p", { text: countText() }),
       state.tests
-        ? el("p", { text: `The order is: a short pre-test (${state.tests.forms.pre.items.length} questions), the snippets, then a post-test (${state.tests.forms.post.items.length} questions).` })
+        ? el("p", { text: `The order is: a short pre-test (${state.tests.forms.pre.items.length} questions), the snippets, then a post-test (${state.tests.forms.post.items.length} questions)${state.tests.forms.delayed ? ", and an optional delayed post-test appendix" : ""}.` })
         : null
     ),
     el("button", { onclick: state.tests ? () => showTestIntro("pre") : startSnippet, text: state.tests ? "Start the pre-test" : "Start" })
@@ -457,34 +457,58 @@ function showTestResults() {
       ]
     : [];
 
+  // Side-by-side table of every earlier test on the matched questions, ending with this one.
+  const order = ["pre", "post", "delayed"];
+  const shown = order.slice(0, order.indexOf(form) + 1).filter((k) => k === form || state.scores[k]);
   let comparison = [];
-  if (form === "post" && state.scores.pre) {
-    const pre = state.scores.pre;
+  if (shown.length > 1) {
+    const cell = (k, u) => {
+      const sc = k === form ? sum : state.scores[k];
+      return sc.byUnit[u] ? `${sc.byUnit[u].right} of ${sc.byUnit[u].count}` : "\u2013";
+    };
+    const total = (k) => {
+      const sc = k === form ? sum : state.scores[k];
+      return `${sc.right} of ${sc.count}`;
+    };
     const rows = units.map((u) =>
-      el(
-        "tr",
-        {},
-        el("th", { scope: "row", text: `Unit ${u}: ${unitNames[u] || ""}` }),
-        el("td", { text: pre.byUnit[u] ? `${pre.byUnit[u].right} of ${pre.byUnit[u].count}` : "–" }),
-        el("td", { text: `${sum.byUnit[u].right} of ${sum.byUnit[u].count}` })
-      )
+      el("tr", {}, el("th", { scope: "row", text: `Unit ${u}: ${unitNames[u] || ""}` }), ...shown.map((k) => el("td", { text: cell(k, u) })))
+    );
+    const totalRow = el(
+      "tr",
+      {},
+      el("th", { scope: "row", text: "Total" }),
+      ...shown.map((k) => el("td", {}, k === form ? el("strong", { text: total(k) }) : total(k)))
     );
     comparison = [
-      el("h3", { text: "Pre-test and post-test on the same ideas" }),
+      el("h3", { text: shown.length === 2 ? "Pre-test and post-test on the same ideas" : "All tests on the same ideas" }),
       el(
         "table",
         { class: "compare" },
-        el("thead", {}, el("tr", {}, el("th", { text: "Category" }), el("th", { text: "Pre-test" }), el("th", { text: "Post-test" }))),
-        el("tbody", {}, ...rows, el("tr", {}, el("th", { scope: "row", text: "Total" }), el("td", { text: `${pre.right} of ${pre.count}` }), el("td", {}, el("strong", { text: `${sum.right} of ${sum.count}` }))))
+        el("thead", {}, el("tr", {}, el("th", { text: "Category" }), ...shown.map((k) => el("th", { text: state.tests.forms[k].label })))),
+        el("tbody", {}, ...rows, totalRow)
       ),
-      el("p", { class: "hint", text: "The two tests use different code for each idea, so this compares understanding, not memory of the questions." }),
+      el("p", { class: "hint", text: "Each test uses different code for each idea, so this compares understanding, not memory of the questions." }),
     ];
   }
 
+  // After the post-test, offer the delayed post-test as an appendix.
+  const appendix =
+    form === "post" && state.tests.forms.delayed
+      ? [
+          el("h3", { text: "Appendix: the delayed post-test" }),
+          el("div", { class: "panel" },
+            el("p", { text: "A test right after a lesson mostly shows what is fresh in your mind. A test a week later shows what you kept, which is closer to what you care about. Studies have found that a group can do best right away and worse a week later, so a delayed test can change the conclusion." }),
+            el("p", { text: "In a real course you would take this one about a week from now. In this demo you can take it now, or skip it." }))
+        ]
+      : [];
+
+  const again = el("button", { text: "Start over", onclick: showStart });
   const action =
     form === "pre"
       ? el("button", { text: "Begin the snippets", onclick: startSnippet })
-      : el("button", { text: "Start over", onclick: showStart });
+      : form === "post" && state.tests.forms.delayed
+        ? el("div", {}, el("button", { text: "Take the delayed post-test", onclick: () => showTestIntro("delayed") }), el("button", { class: "secondary", text: "Start over", onclick: showStart }))
+        : again;
 
   setView(
     el("h2", { text: `${f.label} results` }),
@@ -492,6 +516,7 @@ function showTestResults() {
     scoreTable,
     ...extras,
     ...comparison,
+    ...appendix,
     action
   );
 }
