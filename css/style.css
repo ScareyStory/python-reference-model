@@ -4,6 +4,7 @@
   --muted: #4a5360;
   --panel: #f4f6f9;
   --border: #c3cad4;
+  --edge: #6d7682;
   --accent: #0b5cad;
   --accent-fg: #ffffff;
   --good: #1a6b34;
@@ -20,6 +21,7 @@
     --muted: #aab3bf;
     --panel: #1d232b;
     --border: #3d4753;
+    --edge: #8a95a3;
     --accent: #6cb2ff;
     --accent-fg: #0b1620;
     --good: #6fd08c;
@@ -98,7 +100,7 @@ ol.code li::before {
 }
 ol.code li.active { background: var(--code-hl); border-left-color: var(--changed); font-weight: 600; }
 
-fieldset { border: 1px solid var(--border); border-radius: 8px; margin: 12px 0; padding: 8px 14px 10px; }
+fieldset { border: 1px solid var(--edge); border-radius: 8px; margin: 12px 0; padding: 8px 14px 10px; }
 legend { font-weight: 600; padding: 0 6px; }
 .option { display: flex; gap: 10px; align-items: flex-start; padding: 6px 4px; }
 .option input { margin-top: 6px; width: 18px; height: 18px; flex: none; }
@@ -157,7 +159,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, .skip:focus-v
 .output { margin: 6px 0; }
 
 table.compare { border-collapse: collapse; width: 100%; margin: 8px 0; }
-table.compare th, table.compare td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; vertical-align: top; }
+table.compare th, table.compare td { border: 1px solid var(--edge); padding: 6px 10px; text-align: left; vertical-align: top; }
 table.compare th { background: var(--panel); }
 .ok { color: var(--good); font-weight: 600; }
 .no { color: var(--bad); font-weight: 600; }
@@ -167,7 +169,7 @@ textarea {
   min-height: 90px;
   font: inherit;
   padding: 8px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--edge);
   border-radius: 8px;
   background: var(--bg);
   color: var(--fg);
@@ -185,3 +187,9 @@ ul.summary { list-style: none; padding: 0; margin: 8px 0; }
 ul.summary > li { margin: 0 0 14px; }
 ul.results { list-style: none; margin: 4px 0 0; padding-left: 16px; }
 ul.results li { margin: 2px 0; }
+
+/* Narrow screens and high zoom: let table cells wrap so tables reflow without sideways scrolling. */
+table.compare code { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 420px) {
+  table.compare th, table.compare td { padding: 4px 4px; font-size: 0.85rem; }
+}
