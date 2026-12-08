@@ -147,7 +147,7 @@ function showStart() {
         el("li", { text: "The page supports zoom up to 200% and screens as narrow as 320 pixels, without sideways scrolling, except inside a box of code." }),
         el("li", { text: "There are no time limits. Go at your own pace." })
       ),
-      el("p", { text: "This module has not been tested with a screen reader, please report any issues you encounter if you try to use it :)" }),
+      el("p", { text: "This module was not tested with a screen reader, please report any issues you encounter if you try to use it :)" }),
       el("p", { text: countText() }),
       state.tests
         ? el("p", { text: `The order is: a short pre-test (${state.tests.forms.pre.items.length} questions), the snippets, then a post-test (${state.tests.forms.post.items.length} questions)${state.tests.forms.delayed ? ", and an optional delayed post-test appendix" : ""}.` })
